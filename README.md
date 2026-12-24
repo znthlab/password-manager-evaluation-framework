@@ -1,6 +1,6 @@
 # PASSWORD MANAGER EVALUATION FRAMEWORK
 
-**Last Reviewed:** December 15, 2026
+**Last Reviewed:** December 24, 2026
 
 > **Maintainer's Note:**
 > Most password manager recommendations perpetuate the false premise that "unbreakable encryption" equals perfect security. It does not. While cryptographic vaults protect data at rest, the client environment (OS, browser, memory) is the true attack surface. This framework is designed for activists, journalists, and high-risk users who prioritize **client integrity, memory hygiene, and verifiable zero-knowledge architecture** over convenient but dangerous features like aggressive autofill or opaque cloud syncing.
@@ -39,16 +39,20 @@ Solutions are evaluated on four primary criteria:
 **2. Bitwarden (Self-Hosted & Official Cloud)**
 - **Architecture:** Core open-source, zero-knowledge password manager with flexible deployment options.
 - **Pros:** The core personal password manager (including all clients and the server) is 100% open-source and independently audited. Supports modern Argon2id KDF configuration for enhanced brute-force resistance. Self-hosting is the optimal baseline, eliminating reliance on Bitwarden's cloud infrastructure and minimizing metadata exposure.
-- **Cons:** The official browser extension, while open-source, inherently expands the local attack surface. Cloud-hosted instances retain encrypted metadata (e.g., item names, vault structure), which could theoretically be analyzed. *(Note: While Bitwarden uses proprietary code for some enterprise add-ons like advanced SSO, the core personal vault remains fully open and verifiable).*
-- **Verdict:** The optimal choice for users who require seamless cross-device synchronization but refuse to sacrifice cryptographic transparency. Self-hosting is strongly recommended for maximum OpSec, but the official cloud remains a Tier 1 recommendation due to the fully auditable, open-source core codebase.
+- **Verification Event:** In April 2026, a supply chain incident briefly compromised the Bitwarden CLI via a malicious npm package (version 2026.4.0). Bitwarden rapidly contained the incident, and the core encrypted vaults remained unaffected. However, this event serves as a critical reminder of the inherent supply-chain risks introduced by third-party package managers, even for open-source projects.
+- **Cons:** The official browser extension, while open-source, inherently expands the local attack surface. Cloud-hosted instances retain encrypted metadata (e.g., item names, vault structure), which could theoretically be analyzed.
+- **Verdict:** The optimal choice for users who require seamless cross-device synchronization but refuse to sacrifice cryptographic transparency. Self-hosting is strongly recommended for maximum OpSec, but the official cloud remains a Tier 1 recommendation due to the fully auditable, open-source core codebase and rapid incident response.
 
 ### TIER 2: CONDITIONAL / CONSUMER USE
 
 **1. 1Password**
 - **Architecture:** Fully closed-source, cloud-synced password manager with a unique "Secret Key" + Master Password zero-knowledge model.
 - **Pros:** Exceptional cryptographic design. The 34-character Secret Key ensures that even if the server is compromised and the master password is weak, the vault remains mathematically inaccessible. Rigorous, recurring third-party audits of their cryptographic implementation.
-- **Cons:** Fully closed-source client binaries prevent independent verification of memory hygiene or build pipelines. **Verification Event:** The late 2022/early 2023 breach, where an attacker compromised a 1Password employee's corporate machine, resulting in the theft of encrypted customer vaults and extensive metadata (including email addresses, billing info, and hashed master passwords). While the vaults remained mathematically secure due to the Secret Key, this incident highlighted the operational risks and metadata leakage inherent in centralized, closed-source providers.
-- **Verdict:** Acceptable for users who prioritize extreme usability and have a strong master password, but downgraded for high-risk users due to the closed-source nature and centralized telemetry dependencies.
+- **Verification Events:** 
+  - *Late 2022/Early 2023:* An attacker compromised a 1Password employee's corporate machine, resulting in the theft of encrypted customer vaults and extensive metadata.
+  - *November 2026:* 1Password disclosed a breach wherein a threat actor accessed an employee's corporate GitHub account, stole internal source code, and briefly deployed malicious code before it was rolled back within 24 minutes. 
+- **Cons:** Fully closed-source client binaries prevent independent verification of memory hygiene or build pipelines. While the cryptographic model held firm during both incidents (vaults remained mathematically secure), these events highlight the severe operational risks and metadata leakage inherent in centralized, closed-source providers reliant on third-party infrastructure (e.g., GitHub, npm).
+- **Verdict:** Acceptable for users who prioritize extreme usability and have a strong master password, but downgraded for high-risk users due to the closed-source nature, centralized telemetry dependencies, and repeated supply-chain/operational security failures.
 
 ---
 
