@@ -35,6 +35,7 @@ Solutions are evaluated on four primary criteria:
 - **Pros:** Absolute data sovereignty. No cloud sync by default, eliminating server-side breach risks. Utilizes Argon2id for robust key derivation. Integrates with browsers via secure, local native messaging (avoiding the need for a high-privilege browser extension). 
 - **Cons:** Requires manual file synchronization (e.g., via Syncthing or a trusted cloud drive) and strict user discipline regarding offline backups.
 - **Verdict:** The gold standard for high-risk users. The attack surface is limited strictly to the local device, and its 100% open-source nature allows for continuous, uncompromised community auditing of its memory handling and cryptographic implementations.
+- **Mobile Implementation Note:** To maintain this local-first security model on mobile devices, pair your `.kdbx` file with strictly local, open-source clients such as **KeePassDX** (Android) or **Strongbox** (iOS). Avoid any mobile client that demands proprietary cloud sync or lacks transparent, open-source code.
 
 **2. Bitwarden (Self-Hosted & Official Cloud)**
 - **Architecture:** Core open-source, zero-knowledge password manager with flexible deployment options.
@@ -53,6 +54,12 @@ Solutions are evaluated on four primary criteria:
   - *November 2026:* 1Password disclosed a breach wherein a threat actor accessed an employee's corporate GitHub account, stole internal source code, and briefly deployed malicious code before it was rolled back within 24 minutes. 
 - **Cons:** Fully closed-source client binaries prevent independent verification of memory hygiene or build pipelines. While the cryptographic model held firm during both incidents (vaults remained mathematically secure), these events highlight the severe operational risks and metadata leakage inherent in centralized, closed-source providers reliant on third-party infrastructure (e.g., GitHub, npm).
 - **Verdict:** Acceptable for users who prioritize extreme usability and have a strong master password, but downgraded for high-risk users due to the closed-source nature, centralized telemetry dependencies, and repeated supply-chain/operational security failures.
+
+**2. Proton Pass**
+- **Architecture:** Open-source clients, zero-knowledge encryption, based in Switzerland.
+- **Pros:** Strong privacy pedigree, integrated email alias generation, and a transparent, audited codebase. Swiss jurisdiction offers robust legal protections against unwarranted data requests.
+- **Cons:** Relatively new codebase compared to the battle-tested maturity of Bitwarden or KeePass. It relies heavily on browser extensions, which inherently expands the local attack surface. Furthermore, the free tier includes non-essential telemetry that must be manually disabled.
+- **Verdict:** A promising and viable alternative for users already entrenched in the Proton ecosystem, but self-hosted Bitwarden or KeePassXC remain the undisputed gold standards for strict, high-risk OpSec.
 
 ---
 
